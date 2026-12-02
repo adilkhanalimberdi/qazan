@@ -101,12 +101,15 @@ fun MealGridCard(
 @Composable
 private fun MealDescription(meal: MealSummary) {
     Text(meal.name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
-    Text(
-        stringResource(R.string.meal_meta, meal.area, meal.category),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
-    )
+    val meta = mealMeta(meal)
+    if (meta.isNotEmpty()) {
+        Text(meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
 }
+
+/** Search results from TheMealDB filters have no area or category, so blank parts are skipped. */
+internal fun mealMeta(meal: MealSummary): String =
+    listOf(meal.area, meal.category).filter { it.isNotBlank() }.joinToString(" · ")
 
 @Preview(showBackground = true)
 @Preview(showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
