@@ -36,7 +36,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.css216.qazan.R
-import com.css216.qazan.data.fake.FakeRecipeData
+import com.css216.qazan.data.sample.SampleMeals
 import com.css216.qazan.data.model.MatchedMeal
 import com.css216.qazan.data.model.MealSummary
 import com.css216.qazan.ui.AppViewModelProvider
@@ -164,7 +164,7 @@ fun SearchScreen(
 private fun SearchPreview() {
     QazanTheme {
         SearchScreen(
-            SearchUiState(fridgeCount = 2, content = SearchContent.Success(listOf(MatchedMeal(FakeRecipeData.meals.first().toSummary(), 2, 2)))),
+            SearchUiState(fridgeCount = 2, content = SearchContent.Success(listOf(MatchedMeal(SampleMeals.meals.first().toSummary(), 2, 2)))),
             {}, {}, {}, {}, {}, {}, {}
         )
     }
