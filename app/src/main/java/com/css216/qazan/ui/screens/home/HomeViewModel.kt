@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.serialization.SerializationException
 import retrofit2.HttpException
 
 class HomeViewModel(
@@ -63,6 +64,8 @@ class HomeViewModel(
             } catch (_: IOException) {
                 _uiState.update { it.copy(content = HomeContent.Error) }
             } catch (_: HttpException) {
+                _uiState.update { it.copy(content = HomeContent.Error) }
+            } catch (_: SerializationException) {
                 _uiState.update { it.copy(content = HomeContent.Error) }
             } catch (_: NoSuchElementException) {
                 _uiState.update { it.copy(content = HomeContent.Error) }
