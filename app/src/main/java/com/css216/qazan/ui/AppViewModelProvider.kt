@@ -6,6 +6,7 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.css216.qazan.QazanApplication
+import com.css216.qazan.ui.screens.backup.BackupViewModel
 import com.css216.qazan.ui.screens.home.HomeViewModel
 import com.css216.qazan.ui.screens.fridge.FridgeViewModel
 import com.css216.qazan.ui.screens.search.SearchViewModel
@@ -15,6 +16,7 @@ import com.css216.qazan.ui.screens.shopping.ShoppingViewModel
 
 object AppViewModelProvider {
     val Factory = viewModelFactory {
+        initializer { BackupViewModel(qazanApplication().container.backupRepository) }
         initializer { ShoppingViewModel(qazanApplication().container.shoppingRepository) }
         initializer {
             val container = qazanApplication().container
