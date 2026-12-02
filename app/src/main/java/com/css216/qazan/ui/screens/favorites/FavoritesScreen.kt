@@ -27,7 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.css216.qazan.R
-import com.css216.qazan.data.fake.FakeRecipeData
+import com.css216.qazan.data.sample.SampleMeals
 import com.css216.qazan.data.model.MealSummary
 import com.css216.qazan.ui.AppViewModelProvider
 import com.css216.qazan.ui.components.EmptyView
@@ -98,5 +98,5 @@ fun FavoritesScreen(
 @Preview(showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun FavoritesPreview() {
-    QazanTheme { FavoritesScreen(FavoritesUiState(FakeRecipeData.meals.take(2).map { it.toSummary() }, 4), {}, {}, {}) }
+    QazanTheme { FavoritesScreen(FavoritesUiState(SampleMeals.meals.take(2).map { it.toSummary() }, 4), {}, {}, {}) }
 }

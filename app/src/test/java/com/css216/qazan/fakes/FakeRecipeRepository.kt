@@ -1,14 +1,15 @@
-package com.css216.qazan.data.repository
+package com.css216.qazan.fakes
 
-import com.css216.qazan.data.fake.FakeRecipeData
+import com.css216.qazan.data.sample.SampleMeals
 import com.css216.qazan.data.model.Category
 import com.css216.qazan.data.model.IngredientMatcher
 import com.css216.qazan.data.model.MatchedMeal
 import com.css216.qazan.data.model.Meal
 import com.css216.qazan.data.model.MealSummary
+import com.css216.qazan.data.repository.RecipeRepository
 
 class FakeRecipeRepository : RecipeRepository {
-    private val meals = FakeRecipeData.meals
+    private val meals = SampleMeals.meals
     private var nextMeal = 0
 
     override suspend fun getRandomMeal(): Meal {

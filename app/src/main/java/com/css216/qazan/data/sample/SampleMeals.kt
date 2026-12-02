@@ -1,9 +1,9 @@
-package com.css216.qazan.data.fake
+package com.css216.qazan.data.sample
 
 import com.css216.qazan.data.model.Ingredient
 import com.css216.qazan.data.model.Meal
 
-object FakeRecipeData {
+object SampleMeals {
     val meals = listOf(
         Meal(
             id = "1001",
