@@ -17,7 +17,8 @@ class FridgeViewModel(
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(FridgeUiState())
     val uiState: StateFlow<FridgeUiState> = _uiState.asStateFlow()
-    private var allSuggestions = listOf("Chicken", "Rice", "Tomato", "Egg", "Onion", "Potato", "Cheese", "Milk")
+    private val commonProducts = listOf("Chicken", "Rice", "Tomato", "Egg", "Onion", "Potato", "Cheese", "Milk")
+    private var allSuggestions = commonProducts
 
     init {
         viewModelScope.launch {
@@ -47,8 +48,10 @@ class FridgeViewModel(
 
     private fun updateSuggestions() {
         _uiState.update { state ->
-            val suggestions = allSuggestions.filter { suggestion ->
-                (state.input.isBlank() || suggestion.contains(state.input.trim(), ignoreCase = true)) &&
+            // The full list is alphabetical, so it is only useful once the user starts typing.
+            val source = if (state.input.isBlank()) commonProducts else allSuggestions
+            val suggestions = source.filter { suggestion ->
+                suggestion.contains(state.input.trim(), ignoreCase = true) &&
                     state.ingredients.none { IngredientMatcher.matches(it, suggestion) }
             }.take(8)
             state.copy(suggestions = suggestions)

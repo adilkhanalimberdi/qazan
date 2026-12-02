@@ -18,7 +18,10 @@ fun QazanApp() {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val route = backStackEntry?.destination?.route
-    val showBottomBar = route != QazanDestination.Detail.route && route != QazanDestination.Shopping.route
+    val routesWithoutBottomBar = listOf(
+        QazanDestination.Detail.route, QazanDestination.Shopping.route, QazanDestination.Backup.route
+    )
+    val showBottomBar = route !in routesWithoutBottomBar
 
     Scaffold(
         bottomBar = {

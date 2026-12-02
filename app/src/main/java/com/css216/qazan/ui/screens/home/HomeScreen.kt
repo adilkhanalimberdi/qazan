@@ -51,11 +51,12 @@ fun HomeRoute(
     onMealClick: (String) -> Unit,
     onCategoryClick: (String) -> Unit,
     onOpenShopping: () -> Unit,
+    onOpenBackup: () -> Unit,
     viewModel: HomeViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
     val uiState by viewModel.uiState.collectAsState()
     HomeScreen(
-        uiState, onOpenFridge, onMealClick, onCategoryClick, onOpenShopping,
+        uiState, onOpenFridge, onMealClick, onCategoryClick, onOpenShopping, onOpenBackup,
         viewModel::loadRecipe, viewModel::toggleFavorite, viewModel::setDarkTheme
     )
 }
@@ -67,6 +68,7 @@ fun HomeScreen(
     onMealClick: (String) -> Unit,
     onCategoryClick: (String) -> Unit,
     onOpenShopping: () -> Unit,
+    onOpenBackup: () -> Unit,
     onNextRecipe: () -> Unit,
     onFavoriteClick: () -> Unit,
     onThemeChange: (Boolean) -> Unit
@@ -88,6 +90,9 @@ fun HomeScreen(
                     modifier = Modifier.heightIn(min = Dimensions.touchTarget)
                 ) {
                     Text(stringResource(if (isDarkTheme) R.string.dark_theme else R.string.light_theme))
+                }
+                IconButton(onClick = onOpenBackup) {
+                    Icon(painterResource(R.drawable.ic_backup), stringResource(R.string.backup_title))
                 }
                 IconButton(onClick = onOpenShopping) {
                     Icon(painterResource(R.drawable.ic_shopping_cart), stringResource(R.string.shopping))
@@ -149,7 +154,7 @@ private fun HomePreview() {
     QazanTheme {
         HomeScreen(
             HomeUiState(HomeContent.Success(SampleMeals.meals.first(), listOf(Category("Chicken", null)))),
-            {}, {}, {}, {}, {}, {}, {}
+            {}, {}, {}, {}, {}, {}, {}, {}
         )
     }
 }
