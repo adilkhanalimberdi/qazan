@@ -67,4 +67,13 @@
     <string name="shopping_empty">Всё готово! Добавь недостающие продукты из рецепта.</string>
     <string name="clear_bought">Убрать купленное</string>
     <string name="other_products">Другие продукты</string>
+    <string name="backup_title">Резервная копия</string>
+    <string name="backup_description">Сохрани избранное, продукты и покупки в файл, чтобы восстановить их позже или на другом телефоне.</string>
+    <string name="export_backup">Сохранить в файл</string>
+    <string name="import_backup">Восстановить из файла</string>
+    <string name="import_note">Данные из файла добавятся к текущим. Ничего не удаляется.</string>
+    <string name="backup_exported">Копия сохранена</string>
+    <string name="backup_imported">Данные восстановлены</string>
+    <string name="backup_export_failed">Не удалось сохранить файл</string>
+    <string name="backup_import_failed">Не удалось прочитать файл. Выбери копию Qazan.</string>
 </resources>
