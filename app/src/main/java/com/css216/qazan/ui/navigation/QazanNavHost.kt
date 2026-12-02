@@ -8,6 +8,7 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import com.css216.qazan.ui.screens.backup.BackupRoute
 import com.css216.qazan.ui.screens.home.HomeRoute
 import com.css216.qazan.ui.screens.fridge.FridgeRoute
 import com.css216.qazan.ui.screens.search.SearchRoute
@@ -28,7 +29,8 @@ fun QazanNavHost(navController: NavHostController, modifier: Modifier = Modifier
                         launchSingleTop = true
                     }
                 },
-                onOpenShopping = { navController.navigate(QazanDestination.Shopping.route) }
+                onOpenShopping = { navController.navigate(QazanDestination.Shopping.route) },
+                onOpenBackup = { navController.navigate(QazanDestination.Backup.route) }
             )
         }
         composable(QazanDestination.Fridge.route) {
@@ -62,6 +64,9 @@ fun QazanNavHost(navController: NavHostController, modifier: Modifier = Modifier
         }
         composable(QazanDestination.Shopping.route) {
             ShoppingRoute(onBack = { navController.navigateUp() })
+        }
+        composable(QazanDestination.Backup.route) {
+            BackupRoute(onBack = { navController.navigateUp() })
         }
         composable(
             QazanDestination.Detail.route,
