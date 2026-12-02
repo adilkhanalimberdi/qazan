@@ -2,7 +2,10 @@ package com.css216.qazan.data
 
 import android.content.Context
 import androidx.room.Room
+import com.css216.qazan.data.backup.ContentResolverBackupFileStorage
 import com.css216.qazan.data.local.QazanDatabase
+import com.css216.qazan.data.repository.BackupRepository
+import com.css216.qazan.data.repository.FileBackupRepository
 import com.css216.qazan.data.repository.FavoritesRepository
 import com.css216.qazan.data.repository.DataStoreUserPreferencesRepository
 import com.css216.qazan.data.repository.FridgeRepository
@@ -25,6 +28,7 @@ interface AppContainer {
     val favoritesRepository: FavoritesRepository
     val shoppingRepository: ShoppingRepository
     val userPreferencesRepository: UserPreferencesRepository
+    val backupRepository: BackupRepository
 }
 
 class DefaultAppContainer(context: Context) : AppContainer {
@@ -45,4 +49,8 @@ class DefaultAppContainer(context: Context) : AppContainer {
     override val favoritesRepository: FavoritesRepository = OfflineFavoritesRepository(database.favoriteDao())
     override val shoppingRepository: ShoppingRepository = OfflineShoppingRepository(database.shoppingDao())
     override val userPreferencesRepository: UserPreferencesRepository = DataStoreUserPreferencesRepository(context)
+    override val backupRepository: BackupRepository = FileBackupRepository(
+        ContentResolverBackupFileStorage(context.applicationContext.contentResolver),
+        favoritesRepository, fridgeRepository, shoppingRepository
+    )
 }
