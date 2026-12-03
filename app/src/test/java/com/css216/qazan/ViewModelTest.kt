@@ -1,10 +1,10 @@
 package com.css216.qazan
 
 import androidx.lifecycle.SavedStateHandle
-import com.css216.qazan.data.repository.FakeRecipeRepository
-import com.css216.qazan.data.repository.InMemoryFavoritesRepository
-import com.css216.qazan.data.repository.InMemoryFridgeRepository
 import com.css216.qazan.data.repository.UserPreferencesRepository
+import com.css216.qazan.fakes.FakeRecipeRepository
+import com.css216.qazan.fakes.InMemoryFavoritesRepository
+import com.css216.qazan.fakes.InMemoryFridgeRepository
 import com.css216.qazan.ui.screens.home.HomeContent
 import com.css216.qazan.ui.screens.home.HomeViewModel
 import com.css216.qazan.ui.screens.search.SearchContent

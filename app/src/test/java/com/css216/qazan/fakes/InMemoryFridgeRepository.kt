@@ -1,5 +1,6 @@
-package com.css216.qazan.data.repository
+package com.css216.qazan.fakes
 
+import com.css216.qazan.data.repository.FridgeRepository
 import com.css216.qazan.data.model.IngredientMatcher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow

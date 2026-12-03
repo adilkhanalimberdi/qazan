@@ -43,7 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.css216.qazan.R
 import com.css216.qazan.ui.AppViewModelProvider
-import com.css216.qazan.data.fake.FakeRecipeData
+import com.css216.qazan.data.sample.SampleMeals
 import com.css216.qazan.data.model.Ingredient
 import com.css216.qazan.ui.components.ErrorView
 import com.css216.qazan.ui.components.FavoriteButton
@@ -196,6 +196,6 @@ private fun IngredientRow(ingredient: Ingredient, have: Boolean) {
 @Composable
 private fun DetailPreview() {
     QazanTheme {
-        DetailScreen(DetailUiState(DetailContent.Success(FakeRecipeData.meals.first())), {}, {}, {}, {}, {}, {})
+        DetailScreen(DetailUiState(DetailContent.Success(SampleMeals.meals.first())), {}, {}, {}, {}, {}, {})
     }
 }
