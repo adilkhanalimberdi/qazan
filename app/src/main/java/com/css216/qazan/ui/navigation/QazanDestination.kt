@@ -11,6 +11,7 @@ sealed class QazanDestination(val route: String) {
     }
     data object Favorites : QazanDestination("favorites")
     data object Shopping : QazanDestination("shopping")
+    data object Backup : QazanDestination("backup")
     data object Detail : QazanDestination("detail/{mealId}") {
         const val ARG = "mealId"
         fun createRoute(mealId: String) = "detail/${Uri.encode(mealId)}"
