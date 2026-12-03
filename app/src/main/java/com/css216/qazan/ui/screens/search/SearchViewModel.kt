@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.serialization.SerializationException
 import retrofit2.HttpException
 
 class SearchViewModel(
@@ -89,6 +90,8 @@ class SearchViewModel(
             } catch (_: IOException) {
                 _uiState.update { it.copy(content = SearchContent.Error) }
             } catch (_: HttpException) {
+                _uiState.update { it.copy(content = SearchContent.Error) }
+            } catch (_: SerializationException) {
                 _uiState.update { it.copy(content = SearchContent.Error) }
             }
         }

@@ -34,6 +34,8 @@ class FridgeViewModel(
                 // Keep common suggestions when the ingredient list is unavailable.
             } catch (_: retrofit2.HttpException) {
                 // Keep common suggestions when the ingredient list is unavailable.
+            } catch (_: kotlinx.serialization.SerializationException) {
+                // Keep common suggestions when the ingredient list cannot be read.
             }
         }
     }
