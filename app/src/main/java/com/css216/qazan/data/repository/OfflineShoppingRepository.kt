@@ -12,15 +12,23 @@ class OfflineShoppingRepository(private val dao: ShoppingDao) : ShoppingReposito
     override val items = dao.observeAll().map { rows -> rows.map { it.toDomain() } }
 
     override suspend fun addAll(items: List<Ingredient>, source: String) {
+        insertMissing(items.map { ShoppingEntity(name = it.name.trim(), measure = it.measure, source = source) })
+    }
+
+    override suspend fun restore(items: List<ShoppingItem>) {
+        insertMissing(items.map {
+            ShoppingEntity(name = it.name.trim(), measure = it.measure, source = it.source, isBought = it.isBought)
+        })
+    }
+
+    private suspend fun insertMissing(rows: List<ShoppingEntity>) {
         val current = dao.observeAll().first().toMutableList()
-        for (ingredient in items) {
-            val name = ingredient.name.trim()
-            if (name.isBlank()) continue
+        for (row in rows) {
+            if (row.name.isBlank()) continue
             if (current.any {
-                it.source == source && it.measure == ingredient.measure &&
-                    IngredientMatcher.matches(it.name, name)
+                it.source == row.source && it.measure == row.measure &&
+                    IngredientMatcher.matches(it.name, row.name)
             }) continue
-            val row = ShoppingEntity(name = name, measure = ingredient.measure, source = source)
             dao.insert(row)
             current += row
         }
