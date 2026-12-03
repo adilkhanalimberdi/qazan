@@ -33,7 +33,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.css216.qazan.R
-import com.css216.qazan.data.fake.FakeRecipeData
+import com.css216.qazan.data.sample.SampleMeals
 import com.css216.qazan.data.model.Category
 import com.css216.qazan.ui.AppViewModelProvider
 import com.css216.qazan.ui.components.EmptyView
@@ -148,7 +148,7 @@ fun HomeScreen(
 private fun HomePreview() {
     QazanTheme {
         HomeScreen(
-            HomeUiState(HomeContent.Success(FakeRecipeData.meals.first(), listOf(Category("Chicken", null)))),
+            HomeUiState(HomeContent.Success(SampleMeals.meals.first(), listOf(Category("Chicken", null)))),
             {}, {}, {}, {}, {}, {}, {}
         )
     }
